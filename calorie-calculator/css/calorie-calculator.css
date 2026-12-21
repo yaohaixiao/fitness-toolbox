@@ -1,0 +1,371 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(145deg, #f5f9ff 0%, #d9e6f2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  padding: 1rem;
+}
+
+.calculator-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  width: 100%;
+  max-width: 640px;
+  border-radius: 2.5rem;
+  box-shadow: 0 25px 40px -10px rgba(0, 20, 40, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  padding: 2.2rem 2rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1a3b5d;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+h1 span {
+  font-size: 1.8rem;
+  opacity: 0.7;
+}
+
+.subhead {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #5e7e9c;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px dashed #b8cde0;
+  padding-bottom: 1rem;
+  font-weight: 400;
+}
+
+.input-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1e3b5a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.3px;
+  margin-left: 0.3rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 2rem;
+  border: 1px solid #cddbe9;
+  transition: 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 20, 30, 0.05);
+}
+
+.input-wrapper:focus-within {
+  border-color: #2d7fc1;
+  box-shadow: 0 0 0 4px rgba(45, 127, 193, 0.15);
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.85rem 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #1a2e44;
+  outline: none;
+  border-radius: 2rem 0 0 2rem;
+  width: 100%;
+  font-family: inherit;
+}
+
+.input-wrapper input::placeholder {
+  color: #a6b9cc;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.unit-badge {
+  background: #e6f0fa;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  margin-right: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e4a76;
+  letter-spacing: 0.3px;
+  border-left: 1px solid #cddbe9;
+  white-space: nowrap;
+}
+
+.food-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+}
+
+.food-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 1.2rem;
+  border: 1px solid #cddbe9;
+  background: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #1e3b5a;
+  font-weight: 500;
+  transition: 0.12s;
+  user-select: none;
+}
+
+.food-tab:hover {
+  background: #eaf2fa;
+  border-color: #2d7fc1;
+}
+
+.food-tab .food-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.result-area {
+  background: #f3f9fe;
+  border-radius: 2rem;
+  padding: 1.5rem 1.5rem;
+  margin-top: 1.4rem;
+  border: 1px solid #bdd4e8;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.result-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1f4b74;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.result-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0a2942;
+  background: #ffffffd0;
+  padding: 0.2rem 1.3rem;
+  border-radius: 2rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #cddbe9;
+}
+
+.result-value small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4e6d8a;
+  margin-left: 0.3rem;
+}
+
+.macro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.2rem;
+}
+
+.macro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.macro-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: #1f4b74;
+  font-weight: 500;
+}
+
+.macro-head .macro-kcal {
+  font-size: 0.8rem;
+  color: #5e7e9c;
+  font-weight: 400;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 1rem;
+  background: #e2edf8;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 1rem;
+  transition: width 0.35s ease;
+  width: 0%;
+}
+
+.bar-protein {
+  background: #2d7fc1;
+}
+
+.bar-carbs {
+  background: #c98a2b;
+}
+
+.bar-fat {
+  background: #c0563a;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.3rem;
+  background: #ffffffd0;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  border: 1px solid #cddbe9;
+}
+
+.detail-table th {
+  text-align: left;
+  padding: 0.65rem 1rem;
+  background: #e0ebf5;
+  color: #1a3b5d;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.3px;
+}
+
+.detail-table td {
+  padding: 0.55rem 1rem;
+  border-top: 1px solid #d3e1ee;
+  color: #1f4b74;
+  font-size: 0.9rem;
+}
+
+.detail-table tr:first-child td {
+  border-top: none;
+}
+
+.detail-table td:last-child {
+  font-weight: 600;
+  color: #0a2942;
+  font-variant-numeric: tabular-nums;
+}
+
+.macro-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.conversion-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #5f7e9c;
+  margin-top: 1.4rem;
+  border-top: 1px solid #d3e1ee;
+  padding-top: 1rem;
+  letter-spacing: 0.2px;
+}
+
+.conversion-note i {
+  font-style: normal;
+  background: #e0ebf5;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2rem;
+  margin: 0 0.2rem;
+  font-weight: 500;
+  color: #1f4b74;
+}
+
+button {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: #2d6fa3;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 2rem;
+  transition: 0.1s;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+button:hover {
+  background: #dfebf6;
+  color: #0e3f66;
+}
+
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 480px) {
+  .calculator-card {
+    padding: 1.8rem 1.2rem;
+  }
+
+  .result-value {
+    font-size: 1.5rem;
+  }
+
+  .food-tab {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+  }
+}

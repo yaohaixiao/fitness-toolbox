@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>体脂率计算器 · 围度法</title>
+  <link rel="preload" href="css/body-fat-calculator.css" as="style"  />
+  <link rel="preload" href="js/body-fat-calculator.js" as="script"  />
+  <link href="css/body-fat-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📏</span> 体脂率计算器 <span>📏</span></h1>
+  <div class="subhead">围度法 · 美国海军公式</div>
+  <div class="input-grid">
+    <div class="input-group"><label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+    <div class="input-group"><label for="heightInput">📏 身高</label>
+      <div class="input-wrapper"><input type="number" id="heightInput" value="175" step="0.1" min="100"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="input-group"><label for="waistInput">📐 腰围（肚脐处）</label>
+      <div class="input-wrapper"><input type="number" id="waistInput" value="80" step="0.1" min="40"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="input-group"><label for="neckInput">📐 颈围</label>
+      <div class="input-wrapper"><input type="number" id="neckInput" value="38" step="0.1" min="20"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="input-group" id="hipGroup" style="display:none"><label for="hipInput">📐 臀围</label>
+      <div class="input-wrapper"><input type="number" id="hipInput" value="95" step="0.1" min="50"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="result-area">
+      <div class="result-row"><span class="result-label">🔹 估算体脂率</span><span class="result-value"
+                                                                                  id="bfResult">— <small>%</small></span>
+      </div>
+      <div class="category" id="categoryDisplay">体型：<span class="badge" id="categoryBadge">—</span></div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note"><i>美国海军围度公式</i> &nbsp;|&nbsp; <i>仅供参考</i></div>
+</div>
+
+<script src="js/body-fat-calculator.js"></script>
+</body>
+</html>

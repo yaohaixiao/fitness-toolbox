@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1RM 计算器 · 卧推 / 深蹲 / 硬拉</title>
+  <link rel="preload" href="css/one-rm-calculator.css" as="style"  />
+  <link rel="preload" href="js/one-rm-calculator.js" as="script"  />
+  <link href="css/one-rm-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🏋️</span> 1RM 计算器 <span>🏋️</span></h1>
+  <div class="subhead">卧推 / 深蹲 / 硬拉 · Epley 公式</div>
+
+  <!-- 动作切换标签 -->
+  <div class="lift-tabs" id="liftTabs">
+    <div class="lift-tab selected" data-lift="bench">
+      <span class="tab-icon">💪</span>
+      <span>卧推</span>
+      <span class="tab-rm" id="tabBenchRm">—</span>
+    </div>
+    <div class="lift-tab" data-lift="squat">
+      <span class="tab-icon">🦵</span>
+      <span>深蹲</span>
+      <span class="tab-rm" id="tabSquatRm">—</span>
+    </div>
+    <div class="lift-tab" data-lift="deadlift">
+      <span class="tab-icon">🏋️‍♂️</span>
+      <span>硬拉</span>
+      <span class="tab-rm" id="tabDeadliftRm">—</span>
+    </div>
+  </div>
+
+  <div class="input-grid">
+    <!-- 重量输入 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 重量</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" placeholder="输入重量" value="100" step="0.5" min="0">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <!-- 次数输入 -->
+    <div class="input-group">
+      <label for="repsInput">🔄 重复次数</label>
+      <div class="input-wrapper">
+        <input type="number" id="repsInput" placeholder="输入次数" value="5" step="1" min="1" max="15">
+        <span class="unit-badge">次</span>
+      </div>
+    </div>
+
+    <!-- 结果区域 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label" id="oneRmLabel">🔹 卧推 1RM</span>
+        <span class="result-value" id="oneRmResult">— <small>kg</small></span>
+      </div>
+
+      <div class="result-row">
+        <span class="result-label">🔸 估算 1RM 范围</span>
+        <span class="result-value" id="rangeResult">— <small>kg</small></span>
+      </div>
+
+      <!-- 百分比对应表 -->
+      <table class="percentage-table">
+        <thead>
+        <tr>
+          <th>强度</th>
+          <th>重量 (kg)</th>
+        </tr>
+        </thead>
+        <tbody id="percentageTableBody">
+        <!-- 动态生成 -->
+        </tbody>
+      </table>
+
+      <!-- 三项汇总 -->
+      <div class="summary-grid" id="summaryGrid">
+        <div class="summary-item active" data-summary="bench">
+          <div class="s-label">💪 卧推 1RM</div>
+          <div class="s-value" id="summaryBench">— <small>kg</small></div>
+        </div>
+        <div class="summary-item" data-summary="squat">
+          <div class="s-label">🦵 深蹲 1RM</div>
+          <div class="s-value" id="summarySquat">— <small>kg</small></div>
+        </div>
+        <div class="summary-item" data-summary="deadlift">
+          <div class="s-label">🏋️‍♂️ 硬拉 1RM</div>
+          <div class="s-value" id="summaryDeadlift">— <small>kg</small></div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="resetBtn" title="重置为默认值">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>Epley 公式: 1RM = 重量 × (1 + 次数/30)</i> &nbsp;|&nbsp;
+    <i>适用于 1-10 次范围</i>
+  </div>
+</div>
+
+<script src="js/one-rm-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>饮水/电解质补充计算器</title>
+  <link rel="preload" href="css/hydration-and-electrolyte-intake-calculator.css" as="style"  />
+  <link rel="preload" href="js/hydration-and-electrolyte-intake-calculator.js" as="script"  />
+  <link href="css/hydration-and-electrolyte-intake-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>💧</span> 饮水/电解质补充 <span>💧</span></h1>
+  <div class="subhead">按运动时长、出汗量与气候估算补水</div>
+
+  <div class="input-grid">
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 运动时长 -->
+    <div class="input-group">
+      <label for="durationInput">⏱️ 运动时长</label>
+      <div class="input-wrapper"><input type="number" id="durationInput" value="90" step="5" min="15"><span
+          class="unit-badge">分钟</span></div>
+    </div>
+
+    <!-- 出汗量 -->
+    <div class="input-group">
+      <label for="sweatInput">💦 估计出汗量</label>
+      <div class="input-wrapper"><input type="number" id="sweatInput" value="1.0" step="0.1" min="0.2" max="3.0"><span
+          class="unit-badge">L/小时</span></div>
+    </div>
+
+    <!-- 气候 -->
+    <div class="input-group">
+      <label>🌤️ 气候</label>
+      <div class="tag-tabs" id="climateTabs">
+        <div class="tag-tab selected" data-climate="cool"><span>❄️</span><span>凉爽</span></div>
+        <div class="tag-tab" data-climate="temperate"><span>🌤️</span><span>温和</span></div>
+        <div class="tag-tab" data-climate="hot"><span>🔥</span><span>炎热</span></div>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 运动补水量</span>
+        <span class="result-value" id="waterResult">— <small>L</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 钠补充</span>
+        <span class="result-value" id="sodiumResult">— <small>mg</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>项目</th>
+          <th>建议</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>运动前 2 小时</td>
+          <td id="preWater">—</td>
+        </tr>
+        <tr>
+          <td>运动中每 15–20 分钟</td>
+          <td id="duringWater">—</td>
+        </tr>
+        <tr>
+          <td>运动后每丢失 1kg 体重</td>
+          <td id="postWater">—</td>
+        </tr>
+        <tr>
+          <td>钾补充</td>
+          <td id="potassiumResult">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>出汗量 1L ≈ 丢失钠 800–1200mg</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">气候调整：凉爽 ×0.9，温和 ×1.0，炎热 ×1.15；仅供参考</span>
+  </div>
+</div>
+
+<script src="js/hydration-and-electrolyte-intake-calculator.js"></script>
+</body>
+</html>

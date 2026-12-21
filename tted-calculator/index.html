@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDEE 计算器 · 每日总能量消耗</title>
+  <link rel="preload" href="css/tted-calculator.css" as="style"  />
+  <link rel="preload" href="js/tted-calculator.js" as="script"  />
+  <link href="css/tted-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🔥</span> TDEE 计算器 <span>🔥</span></h1>
+  <div class="subhead">每日总能量消耗 · Mifflin-St Jeor 公式</div>
+
+  <div class="input-grid">
+    <!-- 性别标签 -->
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male">
+          <span class="tab-icon">♂️</span>
+          <span>男性</span>
+        </div>
+        <div class="tag-tab" data-gender="female">
+          <span class="tab-icon">♀️</span>
+          <span>女性</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 年龄 -->
+    <div class="input-group">
+      <label for="ageInput">🎂 年龄</label>
+      <div class="input-wrapper">
+        <input type="number" id="ageInput" placeholder="输入年龄" value="25" step="1" min="10" max="120">
+        <span class="unit-badge">岁</span>
+      </div>
+    </div>
+
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" placeholder="输入体重" value="75" step="0.1" min="20">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <!-- 身高 -->
+    <div class="input-group">
+      <label for="heightInput">📏 身高</label>
+      <div class="input-wrapper">
+        <input type="number" id="heightInput" placeholder="输入身高" value="175" step="0.1" min="100">
+        <span class="unit-badge">cm</span>
+      </div>
+    </div>
+
+    <!-- 活动水平（保持原样） -->
+    <div class="input-group">
+      <label>🏃 活动水平</label>
+      <div class="activity-group" id="activityGroup">
+        <label class="activity-option selected" data-activity="sedentary">
+          <input type="radio" name="activity" value="sedentary" checked>
+          <div class="activity-info">
+            <span class="activity-name">久坐少动</span>
+            <span class="activity-desc">办公室工作，很少运动</span>
+          </div>
+          <span class="activity-factor">×1.2</span>
+        </label>
+        <label class="activity-option" data-activity="light">
+          <input type="radio" name="activity" value="light">
+          <div class="activity-info">
+            <span class="activity-name">轻度活动</span>
+            <span class="activity-desc">每周运动1-3天</span>
+          </div>
+          <span class="activity-factor">×1.375</span>
+        </label>
+        <label class="activity-option" data-activity="moderate">
+          <input type="radio" name="activity" value="moderate">
+          <div class="activity-info">
+            <span class="activity-name">中度活动</span>
+            <span class="activity-desc">每周运动3-5天</span>
+          </div>
+          <span class="activity-factor">×1.55</span>
+        </label>
+        <label class="activity-option" data-activity="active">
+          <input type="radio" name="activity" value="active">
+          <div class="activity-info">
+            <span class="activity-name">高度活动</span>
+            <span class="activity-desc">每周运动6-7天</span>
+          </div>
+          <span class="activity-factor">×1.725</span>
+        </label>
+        <label class="activity-option" data-activity="veryactive">
+          <input type="radio" name="activity" value="veryactive">
+          <div class="activity-info">
+            <span class="activity-name">极度活动</span>
+            <span class="activity-desc">体力工作或每天高强度训练</span>
+          </div>
+          <span class="activity-factor">×1.9</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 结果区域 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 BMR (基础代谢率)</span>
+        <span class="result-value" id="bmrResult">— <small>kcal</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 TDEE (每日总消耗)</span>
+        <span class="result-value" id="tdeeResult">— <small>kcal</small></span>
+      </div>
+
+      <table class="goal-table">
+        <thead>
+        <tr>
+          <th>目标</th>
+          <th>每日热量 (kcal)</th>
+        </tr>
+        </thead>
+        <tbody id="goalTableBody">
+        <tr>
+          <td><span class="goal-badge goal-cut">减脂</span> <span style="color:#5e7e9c;font-size:0.8rem;">-20%</span>
+          </td>
+          <td id="cutResult">—</td>
+        </tr>
+        <tr>
+          <td><span class="goal-badge goal-mildcut">温和减脂</span> <span
+              style="color:#5e7e9c;font-size:0.8rem;">-10%</span></td>
+          <td id="mildCutResult">—</td>
+        </tr>
+        <tr>
+          <td><span class="goal-badge goal-maintain">维持</span> <span style="color:#5e7e9c;font-size:0.8rem;">0%</span>
+          </td>
+          <td id="maintainResult">—</td>
+        </tr>
+        <tr>
+          <td><span class="goal-badge goal-mildbulk">温和增肌</span> <span
+              style="color:#5e7e9c;font-size:0.8rem;">+10%</span></td>
+          <td id="mildBulkResult">—</td>
+        </tr>
+        <tr>
+          <td><span class="goal-badge goal-bulk">增肌</span> <span style="color:#5e7e9c;font-size:0.8rem;">+20%</span>
+          </td>
+          <td id="bulkResult">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn" title="重置为默认值">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>Mifflin-St Jeor 公式</i> &nbsp;|&nbsp;
+    <i>男性: 10×体重 + 6.25×身高 - 5×年龄 + 5</i> &nbsp;|&nbsp;
+    <i>女性: 10×体重 + 6.25×身高 - 5×年龄 - 161</i>
+  </div>
+</div>
+
+<script src="js/tted-calculator.js"></script>
+</body>
+</html>

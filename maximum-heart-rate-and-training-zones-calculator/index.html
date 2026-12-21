@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最大心率与训练区间计算器</title>
+  <link rel="preload" href="css/maximum-heart-rate-and-training-zones-calculator.css" as="style"  />
+  <link rel="preload" href="js/maximum-heart-rate-and-training-zones-calculator.js" as="script"  />
+  <link href="css/maximum-heart-rate-and-training-zones-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>❤️</span> 最大心率与训练区间 <span>❤️</span></h1>
+  <div class="subhead">Karvonen 公式 · 心率区间划分</div>
+
+  <div class="input-grid">
+    <!-- 年龄 -->
+    <div class="input-group">
+      <label for="ageInput">🎂 年龄</label>
+      <div class="input-wrapper"><input type="number" id="ageInput" value="30" step="1" min="10" max="100"><span
+          class="unit-badge">岁</span></div>
+    </div>
+
+    <!-- 静息心率 -->
+    <div class="input-group">
+      <label for="restInput">💤 静息心率</label>
+      <div class="input-wrapper"><input type="number" id="restInput" value="60" step="1" min="30" max="120"><span
+          class="unit-badge">bpm</span></div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 最大心率 (220 − 年龄)</span>
+        <span class="result-value" id="maxHrResult">— <small>bpm</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 心率储备 (HRR)</span>
+        <span class="result-value" id="hrrResult">— <small>bpm</small></span>
+      </div>
+
+      <div class="zone-list" id="zoneList"></div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>Karvonen: 目标心率 = 静息心率 + (最大心率 − 静息心率) × 强度%</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">最大心率估算公式有个体误差，建议结合体感与专业测试</span>
+  </div>
+</div>
+
+<script src="js/maximum-heart-rate-and-training-zones-calculator.js"></script>
+</body>
+</html>

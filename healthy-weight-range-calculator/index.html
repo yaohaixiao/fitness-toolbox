@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>理想体重 / 健康体重范围</title>
+  <link rel="preload" href="css/healthy-weight-range-calculator.css" as="style"  />
+  <link rel="preload" href="js/healthy-weight-range-calculator.js" as="script"  />
+  <link href="css/healthy-weight-range-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🎯</span> 理想体重 / 健康体重范围 <span>🎯</span></h1>
+  <div class="subhead">按身高、性别与 BMI 范围计算</div>
+  <div class="input-grid">
+    <div class="input-group"><label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+    <div class="input-group"><label for="heightInput">📏 身高</label>
+      <div class="input-wrapper"><input type="number" id="heightInput" value="175" step="0.1" min="100"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="result-area">
+      <div class="result-row"><span class="result-label">🔹 健康体重范围 (BMI 18.5–24)</span><span class="result-value"
+                                                                                                  id="healthyRange">— <small>kg</small></span>
+      </div>
+      <div class="result-row"><span class="result-label">🔸 Devine 理想体重</span><span class="result-value"
+                                                                                       id="devineResult">— <small>kg</small></span>
+      </div>
+      <div class="result-row"><span class="result-label">🔹 Robinson 理想体重</span><span class="result-value"
+                                                                                         id="robinsonResult">— <small>kg</small></span>
+      </div>
+      <div class="result-row"><span class="result-label">🔸 Miller 理想体重</span><span class="result-value"
+                                                                                       id="millerResult">— <small>kg</small></span>
+      </div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note"><i>理想体重公式区分性别，健康范围按 BMI 计算</i></div>
+</div>
+
+<script src="js/healthy-weight-range-calculator.js"></script>
+</body>
+</html>

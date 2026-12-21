@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>腰高比 / 腰臀比计算器</title>
+  <link rel="preload" href="css/waist-to-hip-ratio-calculator.css" as="style"  />
+  <link rel="preload" href="js/waist-to-hip-ratio-calculator.js" as="script"  />
+  <link href="css/waist-to-hip-ratio-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📐</span> 腰高比 / 腰臀比 <span>📐</span></h1>
+  <div class="subhead">评估内脏脂肪风险与体型分布</div>
+  <div class="input-grid">
+    <div class="input-group"><label for="waistInput">📐 腰围</label>
+      <div class="input-wrapper"><input type="number" id="waistInput" value="80" step="0.1" min="40"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="input-group"><label for="hipInput">📐 臀围</label>
+      <div class="input-wrapper"><input type="number" id="hipInput" value="95" step="0.1" min="50"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="input-group"><label for="heightInput">📏 身高</label>
+      <div class="input-wrapper"><input type="number" id="heightInput" value="175" step="0.1" min="100"><span
+          class="unit-badge">cm</span></div>
+    </div>
+    <div class="result-area">
+      <div class="result-row"><span class="result-label">🔹 腰高比 (WHtR)</span><span class="result-value"
+                                                                                     id="whtrResult">— </span></div>
+      <div class="result-row"><span class="result-label">🔸 腰臀比 (WHR)</span><span class="result-value" id="whrResult">— </span>
+      </div>
+      <div class="category" id="categoryDisplay">风险：<span class="badge" id="categoryBadge">—</span></div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note"><i>腰高比 &lt; 0.5 较理想</i> &nbsp;|&nbsp; <i>腰臀比男性 &lt; 0.9，女性 &lt; 0.85</i>
+  </div>
+</div>
+
+<script src="js/waist-to-hip-ratio-calculator.js"></script>
+</body>
+</html>

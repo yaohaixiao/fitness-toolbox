@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年龄组力量评分调整器</title>
+  <link rel="preload" href="css/age-adjusted-strength-score-calculator.css" as="style"  />
+  <link rel="preload" href="js/age-adjusted-strength-score-calculator.js" as="script"  />
+  <link href="css/age-adjusted-strength-score-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🎂</span> 年龄组力量评分调整 <span>🎂</span></h1>
+  <div class="subhead">选择评分标准 → 输入分数 → 按年龄调整并给出等级</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>🏆 评分标准</label>
+      <div class="tag-tabs score-tabs" id="scoreTabs">
+        <div class="tag-tab selected" data-score="dots"><span>DOTS</span></div>
+        <div class="tag-tab" data-score="gl"><span>GL</span></div>
+        <div class="tag-tab" data-score="wilks"><span>Wilks</span></div>
+        <div class="tag-tab" data-score="ipf"><span>IPF Points</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="ageInput">🎂 年龄</label>
+      <div class="input-wrapper"><input type="number" id="ageInput" value="45" step="1" min="18" max="90"><span
+          class="unit-badge">岁</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="scoreInput" id="scoreLabel">🏆 原始分数（DOTS）</label>
+      <div class="input-wrapper"><input type="number" id="scoreInput" value="400" step="1" min="0"><span
+          class="unit-badge">分</span></div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 年龄调整系数</span>
+        <span class="result-value" id="factorResult">— <small>×</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 调整后评分</span>
+        <span class="result-value" id="adjustedResult">— <small>分</small></span>
+      </div>
+
+      <div class="category" id="categoryDisplay">
+        力量等级：<span class="badge" id="categoryBadge">—</span>
+      </div>
+
+      <div class="collapsible" id="refCollapsible">
+        <div class="collapsible-header" id="refHeader">
+          <span>📖 年龄组参考系数（点击展开）</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="collapsible-body">
+          <table>
+            <thead>
+            <tr>
+              <th>年龄组</th>
+              <th>参考系数</th>
+            </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="note-box" id="noteBox">—</div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>年龄调整系数为简化参考，非官方 Masters 系数</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">不同组织（IPF、USAPL 等）的 Masters 系数不同，请以官方规则为准</span>
+  </div>
+</div>
+
+<script src="js/age-adjusted-strength-score-calculator.js"></script>
+</body>
+</html>

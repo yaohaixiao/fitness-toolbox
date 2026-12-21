@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Cut 计算器 · 快速版</title>
+  <link rel="preload" href="css/water-cut-speed-calculator.css" as="style"  />
+  <link rel="preload" href="js/water-cut-speed-calculator.js" as="script"  />
+  <link href="css/water-cut-speed-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>⚡</span> Water Cut 快速版 <span>⚡</span></h1>
+  <div class="subhead">24-48 小时快速脱水 · 临时称重策略</div>
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="weightInput">⚖️ 当前体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" value="80" step="0.1" min="30">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="hoursInput">⏱️ 称重前剩余小时</label>
+      <div class="input-wrapper">
+        <input type="number" id="hoursInput" value="24" step="1" min="2" max="48">
+        <span class="unit-badge">小时</span>
+      </div>
+    </div>
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 每小时饮水上限</span>
+        <span class="result-value" id="hourlyWater">— <small>L</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 建议排汗量</span>
+        <span class="result-value" id="sweat">— <small>kg</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔹 轻断食窗口</span>
+        <span class="result-value" id="fastWindow">— <small>小时</small></span>
+      </div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note">
+    <i>快速脱水风险较高，请谨慎使用</i>
+  </div>
+</div>
+
+<script src="js/water-cut-speed-calculator.js"></script>
+</body>
+</html>

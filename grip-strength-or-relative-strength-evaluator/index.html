@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>握力/相对力量评估器</title>
+  <link rel="preload" href="css/grip-strength-or-relative-strength-evaluator.css" as="style"  />
+  <link rel="preload" href="js/grip-strength-or-relative-strength-evaluator.js" as="script"  />
+  <link href="css/grip-strength-or-relative-strength-evaluator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>✊</span> 握力/相对力量评估 <span>✊</span></h1>
+  <div class="subhead">按体重与握力值评估相对力量等级</div>
+
+  <div class="input-grid">
+    <!-- 性别 -->
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 握力 -->
+    <div class="input-group">
+      <label for="gripInput">✊ 握力（单手）</label>
+      <div class="input-wrapper"><input type="number" id="gripInput" value="50" step="0.1" min="5" max="120"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 相对握力</span>
+        <span class="result-value" id="relativeResult">— <small>× 体重</small></span>
+      </div>
+
+      <div class="category" id="categoryDisplay">
+        握力等级：<span class="badge" id="categoryBadge">—</span>
+      </div>
+
+      <div class="level-bar-track">
+        <div class="level-bar-fill" id="levelBar"></div>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>水平</th>
+          <th>相对握力参考</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>新手</td>
+          <td>&lt; 0.50× 体重</td>
+        </tr>
+        <tr>
+          <td>中级</td>
+          <td>0.50 – 0.59× 体重</td>
+        </tr>
+        <tr>
+          <td>高级</td>
+          <td>0.60 – 0.69× 体重</td>
+        </tr>
+        <tr>
+          <td>精英</td>
+          <td>0.70 – 0.79× 体重</td>
+        </tr>
+        <tr>
+          <td>大师</td>
+          <td>≥ 0.80× 体重</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>相对握力 = 握力 / 体重</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">参考范围为一般健身人群估算，实际因年龄、训练专项和测量方式而异</span>
+  </div>
+</div>
+
+<script src="js/grip-strength-or-relative-strength-evaluator.js"></script>
+</body>
+</html>

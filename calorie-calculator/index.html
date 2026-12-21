@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食物热量计算器 · 蛋白质 / 碳水 / 脂肪</title>
+  <link rel="preload" href="css/calorie-calculator.css" as="style"  />
+  <link rel="preload" href="js/calorie-calculator.js" as="script"  />
+  <link href="css/calorie-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🍎</span> 食物热量计算器 <span>🍎</span></h1>
+  <div class="subhead">蛋白质 / 碳水 / 脂肪 · 三大营养素</div>
+
+  <div class="input-grid">
+    <!-- 蛋白质 -->
+    <div class="input-group">
+      <label for="proteinInput">🥩 蛋白质</label>
+      <div class="input-wrapper">
+        <input type="number" id="proteinInput" placeholder="输入蛋白质克数" value="30" step="0.1" min="0">
+        <span class="unit-badge">g</span>
+      </div>
+    </div>
+
+    <!-- 碳水 -->
+    <div class="input-group">
+      <label for="carbsInput">🍚 碳水化合物</label>
+      <div class="input-wrapper">
+        <input type="number" id="carbsInput" placeholder="输入碳水克数" value="50" step="0.1" min="0">
+        <span class="unit-badge">g</span>
+      </div>
+    </div>
+
+    <!-- 脂肪 -->
+    <div class="input-group">
+      <label for="fatInput">🥑 脂肪</label>
+      <div class="input-wrapper">
+        <input type="number" id="fatInput" placeholder="输入脂肪克数" value="15" step="0.1" min="0">
+        <span class="unit-badge">g</span>
+      </div>
+    </div>
+
+    <!-- 常见食物快速填入 -->
+    <div class="input-group">
+      <label>🍽️ 快速填入（每份参考）</label>
+      <div class="food-tabs" id="foodTabs">
+        <div class="food-tab" data-p="31" data-c="0" data-f="3.6">
+          <span class="food-icon">🍗</span>鸡胸肉 100g
+        </div>
+        <div class="food-tab" data-p="6.3" data-c="78" data-f="0.3">
+          <span class="food-icon">🍚</span>米饭 200g
+        </div>
+        <div class="food-tab" data-p="1.8" data-c="10" data-f="0.2">
+          <span class="food-icon">🍎</span>苹果 200g
+        </div>
+        <div class="food-tab" data-p="26" data-c="0" data-f="1.2">
+          <span class="food-icon">🐟</span>三文鱼 100g
+        </div>
+        <div class="food-tab" data-p="6" data-c="46" data-f="24">
+          <span class="food-icon">🥜</span>花生 50g
+        </div>
+        <div class="food-tab" data-p="3.3" data-c="1.1" data-f="0.2">
+          <span class="food-icon">🥛</span>牛奶 250ml
+        </div>
+        <!-- 新增 -->
+        <div class="food-tab" data-p="8.5" data-c="50" data-f="1.2">
+          <span class="food-icon">🍜</span>面条 150g
+        </div>
+        <div class="food-tab" data-p="7" data-c="30" data-f="2.5">
+          <span class="food-icon">🥟</span>包子 1个
+        </div>
+        <div class="food-tab" data-p="7" data-c="47" data-f="1.2">
+          <span class="food-icon">🍞</span>馒头 1个
+        </div>
+        <div class="food-tab" data-p="9" data-c="28" data-f="5">
+          <span class="food-icon">🥟</span>饺子 10个
+        </div>
+        <div class="food-tab" data-p="2.8" data-c="6.6" data-f="0.3">
+          <span class="food-icon">🥦</span>西兰花 100g
+        </div>
+        <div class="food-tab" data-p="26" data-c="0" data-f="15">
+          <span class="food-icon">🥩</span>牛肉 100g
+        </div>
+        <div class="food-tab" data-p="27" data-c="0" data-f="20">
+          <span class="food-icon">🥓</span>猪肉 100g
+        </div>
+        <div class="food-tab" data-p="20" data-c="0" data-f="0.5">
+          <span class="food-icon">🍤</span>虾仁 100g
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果区域 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 总热量</span>
+        <span class="result-value" id="totalKcal">— <small>kcal</small></span>
+      </div>
+
+      <div class="macro-bars">
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>🥩 蛋白质</span>
+            <span class="macro-kcal" id="proteinPct">—</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-protein" id="proteinBar"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>🍚 碳水</span>
+            <span class="macro-kcal" id="carbsPct">—</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-carbs" id="carbsBar"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head">
+            <span>🥑 脂肪</span>
+            <span class="macro-kcal" id="fatPct">—</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fat" id="fatBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>营养素</th>
+          <th>克数</th>
+          <th>热量 (kcal)</th>
+          <th>占比</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><span class="macro-dot" style="background:#2d7fc1;"></span>蛋白质</td>
+          <td id="proteinGrams">—</td>
+          <td id="proteinKcal">—</td>
+          <td id="proteinRatio">—</td>
+        </tr>
+        <tr>
+          <td><span class="macro-dot" style="background:#c98a2b;"></span>碳水</td>
+          <td id="carbsGrams">—</td>
+          <td id="carbsKcal">—</td>
+          <td id="carbsRatio">—</td>
+        </tr>
+        <tr>
+          <td><span class="macro-dot" style="background:#c0563a;"></span>脂肪</td>
+          <td id="fatGrams">—</td>
+          <td id="fatKcal">—</td>
+          <td id="fatRatio">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>蛋白质 4 kcal/g</i> &nbsp;|&nbsp;
+    <i>碳水 4 kcal/g</i> &nbsp;|&nbsp;
+    <i>脂肪 9 kcal/g</i>
+  </div>
+</div>
+
+<script src="js/calorie-calculator.js"></script>
+</body>
+</html>

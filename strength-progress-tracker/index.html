@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>力量进步追踪器</title>
+  <link rel="preload" href="css/strength-progress-tracker.css" as="style"  />
+  <link rel="preload" href="js/strength-progress-tracker.js" as="script"  />
+  <link href="css/strength-progress-tracker.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📈</span> 力量进步追踪器 <span>📈</span></h1>
+  <div class="subhead">选择动作，记录多次 1RM，查看进步</div>
+
+  <div class="input-grid">
+    <!-- 动作标签 -->
+    <div class="input-group">
+      <label>🏋️ 动作</label>
+      <div class="tag-tabs" id="liftTabs">
+        <div class="tag-tab selected" data-lift="squat"><span>🦵</span><span>深蹲</span></div>
+        <div class="tag-tab" data-lift="bench"><span>💪</span><span>卧推</span></div>
+        <div class="tag-tab" data-lift="deadlift"><span>🏋️‍♂️</span><span>硬拉</span></div>
+        <div class="tag-tab" data-lift="custom"><span>✏️</span><span>其它动作</span></div>
+      </div>
+    </div>
+
+    <!-- 自定义名称（仅自定义时显示） -->
+    <div class="input-group" id="customNameGroup" style="display:none;">
+      <label for="customNameInput">✏️ 动作名称</label>
+      <div class="input-wrapper"><input type="text" id="customNameInput" placeholder="例如：推举" value="推举"></div>
+    </div>
+
+    <!-- 记录输入 -->
+    <div class="row-inputs">
+      <div class="input-group">
+        <label for="rmInput">1RM</label>
+        <div class="input-wrapper"><input type="number" id="rmInput" value="140" step="0.5" min="0"><span
+            class="unit-badge">kg</span></div>
+      </div>
+      <div class="input-group">
+        <label for="dateInput">日期</label>
+        <div class="input-wrapper"><input type="date" id="dateInput"></div>
+      </div>
+      <button class="add-btn" id="addBtn">＋ 记录</button>
+    </div>
+
+    <div class="result-area">
+      <div class="summary-box">
+        <span>记录数</span>
+        <span class="summary-val" id="countResult">0</span>
+      </div>
+      <div class="summary-box">
+        <span>最新 1RM</span>
+        <span class="summary-val" id="latestResult">— kg</span>
+      </div>
+      <div class="summary-box">
+        <span>进步（最新 − 最早）</span>
+        <span class="summary-val" id="progressResult">— kg</span>
+      </div>
+
+      <div class="log-list" id="logList"></div>
+
+      <div class="action-row">
+        <button class="plain" id="clearBtn">清空当前动作</button>
+        <button class="plain" id="resetBtn">↻ 重置全部</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>数据保存在浏览器本地</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">清除浏览器数据会丢失</span>
+  </div>
+</div>
+
+<script src="js/strength-progress-tracker.js"></script>
+</body>
+</html>

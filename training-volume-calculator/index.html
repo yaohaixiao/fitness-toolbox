@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练容量计算器 · 训练量与 1RM 估算</title>
+  <link rel="preload" href="css/training-volume-calculator.css" as="style"  />
+  <link rel="preload" href="js/training-volume-calculator.js" as="script"  />
+  <link href="css/training-volume-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📊</span> 训练容量计算器 <span>📊</span></h1>
+  <div class="subhead">记录动作 · 计算总容量与估算 1RM</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="exerciseName">🏋️ 动作名称</label>
+      <div class="input-wrapper">
+        <input type="text" id="exerciseName" placeholder="例如：深蹲" value="深蹲">
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="input-group">
+        <label for="weightInput">重量</label>
+        <div class="input-wrapper"><input type="number" id="weightInput" value="100" step="0.5" min="0"><span
+            class="unit-badge">kg</span></div>
+      </div>
+      <div class="input-group">
+        <label for="repsInput">次数</label>
+        <div class="input-wrapper"><input type="number" id="repsInput" value="5" step="1" min="1"><span
+            class="unit-badge">次</span></div>
+      </div>
+      <div class="input-group">
+        <label for="setsInput">组数</label>
+        <div class="input-wrapper"><input type="number" id="setsInput" value="3" step="1" min="1"><span
+            class="unit-badge">组</span></div>
+      </div>
+      <button class="set-btn" id="addSetBtn">＋ 添加</button>
+    </div>
+
+    <div class="result-area">
+      <div class="lift-list" id="liftList"></div>
+      <div class="total-box">
+        <span>总容量</span>
+        <span class="total-val" id="totalVolume">— kg</span>
+      </div>
+      <div class="total-box">
+        <span>总次数</span>
+        <span class="total-val" id="totalReps">— 次</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔹 估算总 1RM（按各动作最佳）</span>
+        <span class="result-value" id="bestRmResult">— <small>kg</small></span>
+      </div>
+      <div class="action-row">
+        <button class="plain" id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note"><i>容量 = 重量 × 次数 × 组数</i> &nbsp;|&nbsp; <i>1RM 使用 Epley 公式估算</i></div>
+</div>
+
+<script src="js/training-volume-calculator.js"></script>
+</body>
+</html>

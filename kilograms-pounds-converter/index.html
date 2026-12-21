@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公斤 ↔ 磅 转换器</title>
+  <link rel="preload" href="css/kilograms-pounds-converter.css" as="style"  />
+  <link rel="preload" href="js/kilograms-pounds-converter.js" as="script"  />
+  <link href="css/kilograms-pounds-converter.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="converter-card">
+  <h1>
+    <span>⚖️</span> 公斤 ⇄ 磅 <span>⚖️</span>
+  </h1>
+  <div class="subhead">实时转换 · 双向同步</div>
+
+  <div class="converter-grid">
+    <!-- 公斤输入区 -->
+    <div class="input-group">
+      <label for="kgInput">📦 公斤 (kg)</label>
+      <div class="input-wrapper">
+        <input type="number" id="kgInput" placeholder="输入公斤数" value="1" step="0.01" min="0">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <!-- 中间交换符号 -->
+    <div class="swap-icon">⇅</div>
+
+    <!-- 磅输入区 -->
+    <div class="input-group">
+      <label for="lbInput">⚡ 磅 (lb)</label>
+      <div class="input-wrapper">
+        <input type="number" id="lbInput" placeholder="输入磅数" value="2.20462" step="0.01" min="0">
+        <span class="unit-badge">lb</span>
+      </div>
+    </div>
+
+    <!-- 结果显示卡片 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 公斤 → 磅</span>
+        <span class="result-value" id="kgToLbResult">2.20462 <small>lb</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 磅 → 公斤</span>
+        <span class="result-value" id="lbToKgResult">1.00000 <small>kg</small></span>
+      </div>
+      <div class="action-row">
+        <button id="resetBtn" title="重置为默认值 (1 kg / 2.20462 lb)">
+          ↻ 重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>1 kg = 2.2046226218 lb</i> &nbsp;|&nbsp; <i>1 lb = 0.45359237 kg</i>
+  </div>
+</div>
+
+<script src="js/kilograms-pounds-converter.js"></script>
+</body>
+</html>

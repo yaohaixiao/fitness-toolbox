@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健身工具箱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f9ff 0%, #d9e6f2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      padding: 2rem 1rem;
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 40px -10px rgba(0, 20, 40, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      padding: 2.5rem 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1a3b5d;
+      letter-spacing: -0.5px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    h1 span {
+      font-size: 1.8rem;
+      opacity: 0.7;
+    }
+
+    .category {
+      margin-bottom: 2rem;
+    }
+
+    .category:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1a3b5d;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-left: 4px solid #2d7fc1;
+      padding-left: 0.7rem;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .calculator-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: #ffffffd0;
+      border: 1px solid #cddbe9;
+      border-radius: 1.6rem;
+      padding: 1.2rem 0.8rem;
+      min-height: 120px;
+      box-shadow: 0 4px 10px rgba(0, 20, 30, 0.05);
+      transition: all 0.2s ease;
+      color: #1a3b5d;
+    }
+
+    .calculator-card:hover {
+      transform: translateY(-4px);
+      border-color: #2d7fc1;
+      box-shadow: 0 12px 20px -8px rgba(45, 127, 193, 0.35);
+      background: #f3f9fe;
+    }
+
+    .calculator-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.45rem;
+      line-height: 1;
+    }
+
+    .calculator-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a3b5d;
+      letter-spacing: 0.2px;
+      line-height: 1.3;
+    }
+
+    .calculator-desc {
+      font-size: 0.7rem;
+      color: #6b88a3;
+      margin-top: 0.3rem;
+      font-weight: 400;
+    }
+
+    @media (max-width: 1000px) {
+      .calculator-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 750px) {
+      .nav-container {
+        padding: 1.8rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .calculator-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+
+      .calculator-card {
+        min-height: 100px;
+        padding: 1rem 0.6rem;
+      }
+
+      .calculator-icon {
+        font-size: 1.5rem;
+      }
+
+      .calculator-name {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .calculator-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="nav-container">
+  <h1><span>🧮</span> 健身工具箱 <span>🧮</span></h1>
+
+  <!-- 1. 身体成分 -->
+  <div class="category">
+    <div class="category-title">📊 身体成分与围度</div>
+    <div class="calculator-grid">
+      <a href="bmi-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📊</div>
+        <div class="calculator-name">BMI 计算器</div>
+        <div class="calculator-desc">身体质量指数</div>
+      </a>
+      <a href="body-fat-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📏</div>
+        <div class="calculator-name">体脂率计算器</div>
+        <div class="calculator-desc">围度法 · 海军公式</div>
+      </a>
+      <a href="target-body-weight-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🧬</div>
+        <div class="calculator-name">体脂率目标体重</div>
+        <div class="calculator-desc">按体脂反推目标体重</div>
+      </a>
+      <a href="body-fat-goal-timeline-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">⏳</div>
+        <div class="calculator-name">体脂率目标热量/时间</div>
+        <div class="calculator-desc">脂肪变化 · 周期 · 热量缺口</div>
+      </a>
+      <a href="ffmi-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">💪</div>
+        <div class="calculator-name">FFMI 计算器</div>
+        <div class="calculator-desc">去脂体重指数</div>
+      </a>
+      <a href="healthy-weight-range-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🎯</div>
+        <div class="calculator-name">理想体重 / 健康范围</div>
+        <div class="calculator-desc">按身高性别与 BMI</div>
+      </a>
+      <a href="waist-to-hip-ratio-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📐</div>
+        <div class="calculator-name">腰高比 / 腰臀比</div>
+        <div class="calculator-desc">内脏脂肪风险</div>
+      </a>
+      <a href="circumference-tracker-and-change-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📏</div>
+        <div class="calculator-name">围度追踪与变化</div>
+        <div class="calculator-desc">腰围 / 臀围 / 臂围 / 腿围</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. 热量与代谢 -->
+  <div class="category">
+    <div class="category-title">🔥 热量与代谢</div>
+    <div class="calculator-grid">
+      <a href="bmr-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🔥</div>
+        <div class="calculator-name">BMR 计算器</div>
+        <div class="calculator-desc">基础代谢率</div>
+      </a>
+      <a href="tted-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🔥</div>
+        <div class="calculator-name">TDEE 计算器</div>
+        <div class="calculator-desc">每日总能量消耗</div>
+      </a>
+      <a href="daily-calorie-needs-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🔥</div>
+        <div class="calculator-name">每日热量需求</div>
+        <div class="calculator-desc">维持 / 减脂 / 增肌</div>
+      </a>
+      <a href="calorie-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🍎</div>
+        <div class="calculator-name">食物热量计算器</div>
+        <div class="calculator-desc">蛋白质 / 碳水 / 脂肪</div>
+      </a>
+      <a href="fat-loss-or-muscle-gain-rate-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📉</div>
+        <div class="calculator-name">减脂/增肌速度</div>
+        <div class="calculator-desc">周期与热量缺口</div>
+      </a>
+      <a href="cardio-calorie-burn-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏃</div>
+        <div class="calculator-name">有氧消耗计算器</div>
+        <div class="calculator-desc">按运动类型与时长</div>
+      </a>
+      <a href="metabolic-age-estimator/index.html" class="calculator-card">
+        <div class="calculator-icon">🎂</div>
+        <div class="calculator-name">基础代谢年龄估算器</div>
+        <div class="calculator-desc">按 BMR 反推代谢年龄</div>
+      </a>
+      <a href="epoc-estimator/index.html" class="calculator-card">
+        <div class="calculator-icon">💨</div>
+        <div class="calculator-name">EPOC 估算器</div>
+        <div class="calculator-desc">运动后额外消耗</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. 营养与饮食 -->
+  <div class="category">
+    <div class="category-title">🍽️ 营养与饮食</div>
+    <div class="calculator-grid">
+      <a href="macronutrient-distribution-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🍽️</div>
+        <div class="calculator-name">宏量营养素分配</div>
+        <div class="calculator-desc">蛋白质 / 碳水 / 脂肪</div>
+      </a>
+      <a href="protein-intake-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🥩</div>
+        <div class="calculator-name">蛋白质摄入计算器</div>
+        <div class="calculator-desc">按体重与目标</div>
+      </a>
+      <a href="carb-cycling-or-training-and-rest-day-calorie-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🔄</div>
+        <div class="calculator-name">碳水循环 / 热量分配</div>
+        <div class="calculator-desc">训练日与休息日</div>
+      </a>
+      <a href="daily-water-intake-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">💧</div>
+        <div class="calculator-name">每日饮水量</div>
+        <div class="calculator-desc">按体重与运动</div>
+      </a>
+      <a href="supplement-dosage-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">💊</div>
+        <div class="calculator-name">补剂剂量计算器</div>
+        <div class="calculator-desc">肌酸 / 咖啡因 / 鱼油</div>
+      </a>
+      <a href="caffeine-intake-tracker/index.html" class="calculator-card">
+        <div class="calculator-icon">☕</div>
+        <div class="calculator-name">咖啡因摄入追踪器</div>
+        <div class="calculator-desc">饮品与咖啡因总量</div>
+      </a>
+      <a href="dietary-fiber-intake-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🥬</div>
+        <div class="calculator-name">膳食纤维摄入计算器</div>
+        <div class="calculator-desc">每日纤维目标</div>
+      </a>
+      <a href="alcohol-calorie-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🍷</div>
+        <div class="calculator-name">酒精热量计算器</div>
+        <div class="calculator-desc">酒精克数与代谢</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 4. 力量评分 -->
+  <div class="category">
+    <div class="category-title">🏆 力量评分</div>
+    <div class="calculator-grid">
+      <a href="dots-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏆</div>
+        <div class="calculator-name">DOTS 计算器</div>
+        <div class="calculator-desc">力量举评分</div>
+      </a>
+      <a href="gl-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏅</div>
+        <div class="calculator-name">GL 计算器</div>
+        <div class="calculator-desc">力量举评分</div>
+      </a>
+      <a href="wilks-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🅦</div>
+        <div class="calculator-name">Wilks 计算器</div>
+        <div class="calculator-desc">力量举评分</div>
+      </a>
+      <a href="ipf-points-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🅸</div>
+        <div class="calculator-name">IPF Points 计算器</div>
+        <div class="calculator-desc">力量举评分</div>
+      </a>
+      <a href="unilateral-exercise-weight-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏋️</div>
+        <div class="calculator-name">单侧动作重量建议计算器</div>
+        <div class="calculator-desc">从双侧 1RM 推算单侧起始重量</div>
+      </a>
+      <a href="strength-standards-comparison-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📊</div>
+        <div class="calculator-name">力量标准对照</div>
+        <div class="calculator-desc">深蹲 / 卧推 / 硬拉</div>
+      </a>
+      <a href="age-adjusted-strength-score-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🎂</div>
+        <div class="calculator-name">年龄组力量评分</div>
+        <div class="calculator-desc">深蹲 / 卧推 / 硬拉</div>
+      </a>
+      <a href="strength-progress-tracker/index.html" class="calculator-card">
+        <div class="calculator-icon">📈</div>
+        <div class="calculator-name">力量进步追踪器</div>
+        <div class="calculator-desc">选择动作，记录多次 1RM，查看进步</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 5. 训练与计划 -->
+  <div class="category">
+    <div class="category-title">🏋️ 训练与计划</div>
+    <div class="calculator-grid">
+      <a href="one-rm-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏋️</div>
+        <div class="calculator-name">1RM 计算器</div>
+        <div class="calculator-desc">卧推 / 深蹲 / 硬拉</div>
+      </a>
+      <a href="training-volume-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📊</div>
+        <div class="calculator-name">训练容量计算器</div>
+        <div class="calculator-desc">总容量与估算 1RM</div>
+      </a>
+      <a href="training-frequency-and-split-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📅</div>
+        <div class="calculator-name">训练频率与分化</div>
+        <div class="calculator-desc">全身 / 上下肢 / PPL</div>
+      </a>
+      <a href="maximum-heart-rate-and-training-zones-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">❤️</div>
+        <div class="calculator-name">最大心率与训练区间</div>
+        <div class="calculator-desc">Karvonen 五区间</div>
+      </a>
+      <a href="training-log-one-rm-history-tracker/index.html" class="calculator-card">
+        <div class="calculator-icon">📓</div>
+        <div class="calculator-name">训练日志 / 1RM 追踪</div>
+        <div class="calculator-desc">本地记录与历史</div>
+      </a>
+      <a href="training-weight-percentage-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📊</div>
+        <div class="calculator-name">训练重量百分比换算</div>
+        <div class="calculator-desc">各强度对应重量与次数</div>
+      </a>
+      <a href="weekly-training-volume-planner/index.html" class="calculator-card">
+        <div class="calculator-icon">📋</div>
+        <div class="calculator-name">训练计划周容量分配</div>
+        <div class="calculator-desc">按肌群分配每周组数</div>
+      </a>
+      <a href="grip-strength-or-relative-strength-evaluator/index.html" class="calculator-card">
+        <div class="calculator-icon">✊</div>
+        <div class="calculator-name">握力/相对力量评估</div>
+        <div class="calculator-desc">握力 / 体重等级</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 6. 单位换算与赛前 -->
+  <div class="category">
+    <div class="category-title">⚖️ 单位换算与赛前</div>
+    <div class="calculator-grid">
+      <a href="kilograms-pounds-converter/index.html" class="calculator-card">
+        <div class="calculator-icon">⚖️</div>
+        <div class="calculator-name">公斤 ⇄ 磅</div>
+        <div class="calculator-desc">重量单位转换</div>
+      </a>
+      <a href="height-converter/index.html" class="calculator-card">
+        <div class="calculator-icon">📏</div>
+        <div class="calculator-name">身高换算器</div>
+        <div class="calculator-desc">厘米 ⇄ 英尺 / 英寸</div>
+      </a>
+      <a href="barbell-plate-loading-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">🏋️</div>
+        <div class="calculator-name">杠铃片配重</div>
+        <div class="calculator-desc">每边该放哪些片</div>
+      </a>
+      <a href="water-cut-basic-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">💧</div>
+        <div class="calculator-name">Water Cut 基础版</div>
+        <div class="calculator-desc">赛前脱水估算</div>
+      </a>
+      <a href="water-cut-advanced-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">📅</div>
+        <div class="calculator-name">Water Cut 阶梯版</div>
+        <div class="calculator-desc">10 天控水计划</div>
+      </a>
+      <a href="water-cut-speed-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">⚡</div>
+        <div class="calculator-name">Water Cut 快速版</div>
+        <div class="calculator-desc">24–48h 快速脱水</div>
+      </a>
+      <a href="competition-weigh-in-timeline-planner/index.html" class="calculator-card">
+        <div class="calculator-icon">⏰</div>
+        <div class="calculator-name">赛前称重时间规划</div>
+        <div class="calculator-desc">控水 / 轻断食节点</div>
+      </a>
+      <a href="post-competition-rehydration-and-recovery-calculator/index.html" class="calculator-card">
+        <div class="calculator-icon">💧</div>
+        <div class="calculator-name">赛后补液/恢复计算器</div>
+        <div class="calculator-desc">补水 / 电解质 / 碳水</div>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

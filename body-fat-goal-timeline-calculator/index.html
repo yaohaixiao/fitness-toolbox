@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>体脂率目标热量/时间估算器</title>
+  <link rel="preload" href="css/body-fat-goal-timeline-calculator.css" as="style"  />
+  <link rel="preload" href="js/body-fat-goal-timeline-calculator.js" as="script"  />
+  <link href="css/body-fat-goal-timeline-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>⏳</span> 体脂率目标热量/时间 <span>⏳</span></h1>
+  <div class="subhead">按当前与目标体脂估算脂肪变化、周期和热量</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="weightInput">⚖️ 当前体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="80" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+    <div class="input-group">
+      <label for="currentBfInput">🧴 当前体脂率</label>
+      <div class="input-wrapper"><input type="number" id="currentBfInput" value="20" step="0.1" min="3" max="70"><span
+          class="unit-badge">%</span></div>
+    </div>
+    <div class="input-group">
+      <label for="targetBfInput">🎯 目标体脂率</label>
+      <div class="input-wrapper"><input type="number" id="targetBfInput" value="12" step="0.1" min="3" max="70"><span
+          class="unit-badge">%</span></div>
+    </div>
+    <div class="input-group">
+      <label for="weeklyFatLossInput">📉 每周脂肪变化速度</label>
+      <div class="input-wrapper"><input type="number" id="weeklyFatLossInput" value="0.5" step="0.05" min="0.1"
+                                        max="1.5"><span class="unit-badge">kg/周</span></div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 需要减少脂肪</span>
+        <span class="result-value" id="fatChangeResult">— <small>kg</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 预计周期</span>
+        <span class="result-value" id="weeksResult">— <small>周</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>项目</th>
+          <th>当前</th>
+          <th>目标</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>脂肪重量</td>
+          <td id="curFat">—</td>
+          <td id="tarFat">—</td>
+        </tr>
+        <tr>
+          <td>瘦体重</td>
+          <td id="curLean">—</td>
+          <td id="tarLean">—</td>
+        </tr>
+        <tr>
+          <td>体重</td>
+          <td id="curWeight">—</td>
+          <td id="tarWeight">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="result-row">
+        <span class="result-label">🔹 每日热量缺口</span>
+        <span class="result-value" id="deficitResult">— <small>kcal</small></span>
+      </div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>1 kg 脂肪 ≈ 7700 kcal</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">假设瘦体重保持不变；减脂速度过快可能流失瘦体重</span>
+  </div>
+</div>
+
+<script src="js/body-fat-goal-timeline-calculator.js"></script>
+</body>
+</html>

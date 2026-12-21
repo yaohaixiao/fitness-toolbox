@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>围度追踪与变化计算器</title>
+  <link rel="preload" href="css/circumference-tracker-and-change-calculator.css" as="style"  />
+  <link rel="preload" href="js/circumference-tracker-and-change-calculator.js" as="script"  />
+  <link href="css/circumference-tracker-and-change-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📏</span> 围度追踪与变化 <span>📏</span></h1>
+  <div class="subhead">记录之前/现在的围度，查看变化量与百分比</div>
+
+  <div class="input-grid">
+    <!-- 腰围 -->
+    <div class="row-inputs">
+      <div class="input-group"><label for="waistBefore">腰围 之前</label>
+        <div class="input-wrapper"><input type="number" id="waistBefore" value="90" step="0.1" min="30"><span
+            class="unit-badge">cm</span></div>
+      </div>
+      <div class="input-group"><label for="waistAfter">腰围 现在</label>
+        <div class="input-wrapper"><input type="number" id="waistAfter" value="85" step="0.1" min="30"><span
+            class="unit-badge">cm</span></div>
+      </div>
+    </div>
+    <!-- 臀围 -->
+    <div class="row-inputs">
+      <div class="input-group"><label for="hipBefore">臀围 之前</label>
+        <div class="input-wrapper"><input type="number" id="hipBefore" value="100" step="0.1" min="40"><span
+            class="unit-badge">cm</span></div>
+      </div>
+      <div class="input-group"><label for="hipAfter">臀围 现在</label>
+        <div class="input-wrapper"><input type="number" id="hipAfter" value="98" step="0.1" min="40"><span
+            class="unit-badge">cm</span></div>
+      </div>
+    </div>
+    <!-- 臂围 -->
+    <div class="row-inputs">
+      <div class="input-group"><label for="armBefore">臂围 之前</label>
+        <div class="input-wrapper"><input type="number" id="armBefore" value="35" step="0.1" min="15"><span
+            class="unit-badge">cm</span></div>
+      </div>
+      <div class="input-group"><label for="armAfter">臂围 现在</label>
+        <div class="input-wrapper"><input type="number" id="armAfter" value="36" step="0.1" min="15"><span
+            class="unit-badge">cm</span></div>
+      </div>
+    </div>
+    <!-- 腿围 -->
+    <div class="row-inputs">
+      <div class="input-group"><label for="thighBefore">腿围 之前</label>
+        <div class="input-wrapper"><input type="number" id="thighBefore" value="58" step="0.1" min="25"><span
+            class="unit-badge">cm</span></div>
+      </div>
+      <div class="input-group"><label for="thighAfter">腿围 现在</label>
+        <div class="input-wrapper"><input type="number" id="thighAfter" value="59" step="0.1" min="25"><span
+            class="unit-badge">cm</span></div>
+      </div>
+    </div>
+
+    <div class="result-area">
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>部位</th>
+          <th>变化</th>
+          <th>百分比</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>变化 = 现在 − 之前</i> &nbsp;|&nbsp; <i>百分比 = 变化 / 之前 × 100%</i>
+  </div>
+</div>
+
+<script src="js/circumference-tracker-and-change-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基础代谢年龄估算器</title>
+  <link rel="preload" href="css/metabolic-age-estimator.css" as="style"  />
+  <link rel="preload" href="js/metabolic-age-estimator.js" as="script"  />
+  <link href="css/metabolic-age-estimator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🎂</span> 基础代谢年龄估算器 <span>🎂</span></h1>
+  <div class="subhead">按 BMR 反推“代谢年龄”</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="ageInput">🎂 实际年龄</label>
+      <div class="input-wrapper"><input type="number" id="ageInput" value="30" step="1" min="10" max="100"><span
+          class="unit-badge">岁</span></div>
+    </div>
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+    <div class="input-group">
+      <label for="heightInput">📏 身高</label>
+      <div class="input-wrapper"><input type="number" id="heightInput" value="175" step="0.1" min="100"><span
+          class="unit-badge">cm</span></div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 你的 BMR</span>
+        <span class="result-value" id="bmrResult">— <small>kcal</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 代谢年龄</span>
+        <span class="result-value" id="metAgeResult">— <small>岁</small></span>
+      </div>
+      <div class="category" id="categoryDisplay">对比：<span class="badge" id="categoryBadge">—</span></div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>按 Mifflin-St Jeor 公式反推年龄</i>
+  </div>
+</div>
+
+<script src="js/metabolic-age-estimator.js"></script>
+</body>
+</html>

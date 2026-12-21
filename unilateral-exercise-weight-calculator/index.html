@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单侧动作重量建议计算器</title>
+  <link rel="preload" href="css/unilateral-exercise-weight-calculator.css" as="style"  />
+  <link rel="preload" href="js/unilateral-exercise-weight-calculator.js" as="script"  />
+  <link href="css/unilateral-exercise-weight-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🏋️</span> 单侧动作重量建议计算器 <span>🏋️</span></h1>
+  <div class="subhead">从双侧 1RM 推算单侧动作起始重量</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="benchInput">💪 杠铃卧推 1RM</label>
+      <div class="input-wrapper"><input type="number" id="benchInput" value="100" step="0.5" min="0"><span
+          class="unit-badge">kg</span></div>
+    </div>
+    <div class="input-group">
+      <label for="squatInput">🦵 杠铃深蹲 1RM</label>
+      <div class="input-wrapper"><input type="number" id="squatInput" value="140" step="0.5" min="0"><span
+          class="unit-badge">kg</span></div>
+    </div>
+    <div class="input-group">
+      <label for="deadliftInput">🏋️‍♂️ 杠铃硬拉 1RM</label>
+      <div class="input-wrapper"><input type="number" id="deadliftInput" value="180" step="0.5" min="0"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <div class="result-area">
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>单侧动作</th>
+          <th>起始重量建议（每只）</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <div class="note-box" id="noteBox">—</div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>单侧重量按双侧 1RM 的比例估算，偏保守</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">从弱侧能力起步，确认动作稳定后再加重量</span>
+  </div>
+</div>
+
+<script src="js/unilateral-exercise-weight-calculator.js"></script>
+</body>
+</html>

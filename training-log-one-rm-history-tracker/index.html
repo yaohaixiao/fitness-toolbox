@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练日志 / 1RM 历史追踪</title>
+  <link rel="preload" href="css/training-log-one-rm-history-tracker.css" as="style"  />
+  <link rel="preload" href="js/training-log-one-rm-history-tracker.js" as="script"  />
+  <link href="css/training-log-one-rm-history-tracker.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📓</span> 训练日志 / 1RM 追踪 <span>📓</span></h1>
+  <div class="subhead">记录重量与次数 · 自动估算 1RM · 本地保存</div>
+
+  <div class="input-grid">
+    <!-- 动作 -->
+    <div class="input-group">
+      <label for="liftName">🏋️ 动作</label>
+      <div class="input-wrapper"><input type="text" id="liftName" value="深蹲" placeholder="例如：深蹲"></div>
+    </div>
+
+    <!-- 重量/次数/日期 -->
+    <div class="row-inputs">
+      <div class="input-group">
+        <label for="weightInput">重量</label>
+        <div class="input-wrapper"><input type="number" id="weightInput" value="100" step="0.5" min="0"><span
+            class="unit-badge">kg</span></div>
+      </div>
+      <div class="input-group">
+        <label for="repsInput">次数</label>
+        <div class="input-wrapper"><input type="number" id="repsInput" value="5" step="1" min="1"><span
+            class="unit-badge">次</span></div>
+      </div>
+      <div class="input-group">
+        <label for="dateInput">日期</label>
+        <div class="input-wrapper"><input type="date" id="dateInput"></div>
+      </div>
+      <button class="add-btn" id="addBtn">＋ 记录</button>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="summary-box">
+        <span>当前动作记录数</span>
+        <span class="summary-val" id="countResult">0</span>
+      </div>
+      <div class="summary-box">
+        <span>最高估算 1RM</span>
+        <span class="summary-val" id="bestRmResult">— kg</span>
+      </div>
+
+      <div class="log-list" id="logList"></div>
+
+      <div class="action-row">
+        <button class="plain" id="clearBtn">清空当前动作</button>
+        <button class="plain" id="resetBtn">↻ 重置全部</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>1RM 使用 Epley 公式估算</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">记录保存在浏览器本地，清除浏览器数据会丢失</span>
+  </div>
+</div>
+
+<script src="js/training-log-one-rm-history-tracker.js"></script>
+</body>
+</html>

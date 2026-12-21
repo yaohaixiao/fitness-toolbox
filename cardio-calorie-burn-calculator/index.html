@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有氧消耗计算器</title>
+  <link rel="preload" href="css/cardio-calorie-burn-calculator.css" as="style"  />
+  <link rel="preload" href="js/cardio-calorie-burn-calculator.js" as="script"  />
+  <link href="css/cardio-calorie-burn-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🏃</span> 有氧消耗计算器 <span>🏃</span></h1>
+  <div class="subhead">按体重、时长与运动类型估算卡路里</div>
+
+  <div class="input-grid">
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 时长 -->
+    <div class="input-group">
+      <label for="durationInput">⏱️ 运动时长</label>
+      <div class="input-wrapper"><input type="number" id="durationInput" value="30" step="1" min="1"><span
+          class="unit-badge">分钟</span></div>
+    </div>
+
+    <!-- 运动类型 -->
+    <div class="input-group">
+      <label>🏃 运动类型</label>
+      <div class="tag-tabs" id="activityTabs">
+        <div class="tag-tab selected" data-met="3.5"><span>🚶</span><span>快走</span></div>
+        <div class="tag-tab" data-met="7.0"><span>🏃</span><span>慢跑</span></div>
+        <div class="tag-tab" data-met="9.8"><span>🏃‍♂️</span><span>跑步</span></div>
+        <div class="tag-tab" data-met="8.0"><span>🚴</span><span>骑行</span></div>
+        <div class="tag-tab" data-met="8.5"><span>🏊</span><span>游泳</span></div>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 估算消耗</span>
+        <span class="result-value" id="kcalResult">— <small>kcal</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>项目</th>
+          <th>数值</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>体重</td>
+          <td id="weightDetail">—</td>
+        </tr>
+        <tr>
+          <td>时长</td>
+          <td id="durationDetail">—</td>
+        </tr>
+        <tr>
+          <td>MET 值</td>
+          <td id="metDetail">—</td>
+        </tr>
+        <tr>
+          <td>每分钟消耗</td>
+          <td id="perMinDetail">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>公式：消耗 = MET × 体重(kg) × 时长(小时)</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">MET 为运动强度当量，实际消耗因个人效率、坡度、强度而异</span>
+  </div>
+</div>
+
+<script src="js/cardio-calorie-burn-calculator.js"></script>
+</body>
+</html>

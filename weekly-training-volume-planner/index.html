@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练计划周容量分配器</title>
+  <link rel="preload" href="css/weekly-training-volume-planner.css" as="style"  />
+  <link rel="preload" href="js/weekly-training-volume-planner.js" as="script"  />
+  <link href="css/weekly-training-volume-planner.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📋</span> 训练计划周容量分配 <span>📋</span></h1>
+  <div class="subhead">按每周总组数分配到各肌群</div>
+
+  <div class="input-grid">
+    <!-- 每周总组数 -->
+    <div class="input-group">
+      <label for="totalSetsInput">📊 每周总组数</label>
+      <div class="input-wrapper"><input type="number" id="totalSetsInput" value="60" step="1" min="10" max="200"><span
+          class="unit-badge">组</span></div>
+    </div>
+
+    <!-- 每周训练天数 -->
+    <div class="input-group">
+      <label for="daysInput">📆 每周训练天数</label>
+      <div class="input-wrapper"><input type="number" id="daysInput" value="4" step="1" min="2" max="7"><span
+          class="unit-badge">天</span></div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="summary-box">
+        <span>每次平均组数</span>
+        <span class="summary-val" id="perDayResult">— 组/天</span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>肌群</th>
+          <th>占比</th>
+          <th>每周组数</th>
+          <th>每次参考</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>按常见肌群比例分配：腿 30%、推 25%、拉 25%、肩臂 12%、核心 8%</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">实际可根据弱项和恢复能力调整比例</span>
+  </div>
+</div>
+
+<script src="js/weekly-training-volume-planner.js"></script>
+</body>
+</html>

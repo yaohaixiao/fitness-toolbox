@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赛前称重时间规划器</title>
+  <link rel="preload" href="css/competition-weigh-in-timeline-planner.css" as="style"  />
+  <link rel="preload" href="js/competition-weigh-in-timeline-planner.js" as="script"  />
+  <link href="css/competition-weigh-in-timeline-planner.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>⏰</span> 赛前称重时间规划 <span>⏰</span></h1>
+  <div class="subhead">按称重时间与目标减重反推控水节点</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="currentWeight">⚖️ 当前体重</label>
+      <div class="input-wrapper"><input type="number" id="currentWeight" value="80" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="targetWeight">🎯 目标称重体重</label>
+      <div class="input-wrapper"><input type="number" id="targetWeight" value="76" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="weighInHours">⏱️ 距离称重剩余小时</label>
+      <div class="input-wrapper"><input type="number" id="weighInHours" value="48" step="1" min="2" max="240"><span
+          class="unit-badge">小时</span></div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 需要减重</span>
+        <span class="result-value" id="needCut">— <small>kg</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>节点</th>
+          <th>时间点</th>
+          <th>建议</th>
+        </tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+
+      <div class="note-box" id="noteBox">—</div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>控水节点为通用估算</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">实际请结合教练指导、体重变化和个人反应调整</span>
+  </div>
+</div>
+
+<script src="js/competition-weigh-in-timeline-planner.js"></script>
+</body>
+</html>

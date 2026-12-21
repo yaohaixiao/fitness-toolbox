@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>训练计划推荐器</title>
+  <link rel="preload" href="css/training-frequency-and-split-calculator.css" as="style"  />
+  <link rel="preload" href="js/training-frequency-and-split-calculator.js" as="script"  />
+  <link href="css/training-frequency-and-split-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📅</span> 训练计划推荐器 <span>📅</span></h1>
+  <div class="subhead">按性别、体重、年龄、天数与目标输出参考计划</div>
+
+  <div class="input-grid">
+    <!-- 性别 -->
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span>♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span>♀️</span><span>女性</span></div>
+      </div>
+    </div>
+
+    <!-- 年龄 -->
+    <div class="input-group">
+      <label for="ageInput">🎂 年龄</label>
+      <div class="input-wrapper"><input type="number" id="ageInput" value="30" step="1" min="14" max="90"><span
+          class="unit-badge">岁</span></div>
+    </div>
+
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 每周天数 -->
+    <div class="input-group">
+      <label for="daysInput">📆 每周可训练天数</label>
+      <div class="input-wrapper"><input type="number" id="daysInput" value="4" step="1" min="2" max="7"><span
+          class="unit-badge">天</span></div>
+    </div>
+
+    <!-- 目标 -->
+    <div class="input-group">
+      <label>🎯 主要目标</label>
+      <div class="tag-tabs" id="goalTabs">
+        <div class="tag-tab selected" data-goal="muscle"><span>💪</span><span>增肌</span></div>
+        <div class="tag-tab" data-goal="strength"><span>🏋️</span><span>力量</span></div>
+        <div class="tag-tab" data-goal="fatloss"><span>📉</span><span>减脂</span></div>
+      </div>
+    </div>
+
+    <!-- 经验 -->
+    <div class="input-group">
+      <label>📊 训练经验</label>
+      <div class="tag-tabs" id="expTabs">
+        <div class="tag-tab selected" data-exp="beginner"><span>初级</span></div>
+        <div class="tag-tab" data-exp="intermediate"><span>中级</span></div>
+        <div class="tag-tab" data-exp="advanced"><span>高级</span></div>
+      </div>
+    </div>
+
+    <div class="result-area">
+      <div class="plan-card">
+        <div class="plan-head">
+          <span class="plan-title">🔹 推荐分化</span>
+        </div>
+        <div class="plan-split" id="splitResult">—</div>
+        <div class="plan-desc" id="splitDesc">—</div>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>训练日</th>
+          <th>重点</th>
+          <th>参考动作</th>
+        </tr>
+        </thead>
+        <tbody id="dayBody"></tbody>
+      </table>
+
+      <div class="plan-card">
+        <div class="plan-head">
+          <span class="plan-title">🔸 组次与休息建议</span>
+        </div>
+        <div class="plan-desc" id="setRepResult">—</div>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-head">
+          <span class="plan-title">❤️ 有氧与恢复</span>
+        </div>
+        <div class="plan-desc" id="cardioResult">—</div>
+      </div>
+
+      <div class="note-box" id="noteBox">—</div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <strong class="conversion-note-warning">本工具为起点参考，非个体化循证处方</strong><br><br>
+    <i>计划制定依据</i><br>
+    <span class="conversion-note-details">NSCA 训练频率框架（初学者 2–3 次/周、中级 3–4 次/周、高级 4–7 次/周）；<br>
+ACSM 抗阻训练立场声明（力量：大重量 2–3 组 × 3–6 次、训练课开头、每周 ≥2 次；肌肥大：较高容量 ≥10 组/周）；<br>
+行业通用分化模板（全身 / 上下肢 / 推拉腿），结合年龄、体重、目标与经验做简化推荐。</span>
+  </div>
+</div>
+
+
+<script src="js/training-frequency-and-split-calculator.js"></script>
+</body>
+</html>

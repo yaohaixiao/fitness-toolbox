@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>杠铃片配重计算器</title>
+  <link rel="preload" href="css/barbell-plate-loading-calculator.css" as="style"  />
+  <link rel="preload" href="js/barbell-plate-loading-calculator.js" as="script"  />
+  <link href="css/barbell-plate-loading-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🏋️</span> 杠铃片配重计算器 <span>🏋️</span></h1>
+  <div class="subhead">输入目标重量，算出每边该放哪些片</div>
+
+  <div class="input-grid">
+    <!-- 杠铃杆重量 -->
+    <div class="input-group">
+      <label for="barWeightInput">⚖️ 杠铃杆重量</label>
+      <div class="input-wrapper"><input type="number" id="barWeightInput" value="20" step="0.5" min="0"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 目标总重量 -->
+    <div class="input-group">
+      <label for="targetInput">🎯 目标总重量</label>
+      <div class="input-wrapper"><input type="number" id="targetInput" value="100" step="0.5" min="0"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 可用杠铃片 -->
+    <div class="input-group">
+      <label>🔘 可用的杠铃片 (kg，每片重量)</label>
+      <div class="input-wrapper"><input type="text" id="platesInput" value="25,20,15,10,5,2.5,1.25"
+                                        placeholder="例如 25,20,15,10,5,2.5,1.25"><span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 每边需要</span>
+        <span class="result-value" id="perSideResult">— <small>kg</small></span>
+      </div>
+
+      <div class="plate-list" id="plateList"></div>
+
+      <div id="noteArea"></div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>每边重量 = (目标总重 − 杠铃杆重) / 2</i> &nbsp;|&nbsp; <i>贪心算法从大到小配片</i>
+  </div>
+</div>
+
+<script src="js/barbell-plate-loading-calculator.js"></script>
+</body>
+</html>

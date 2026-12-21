@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Cut 计算器 · 10 天阶梯版</title>
+  <link rel="preload" href="css/water-cut-advanced-calculator.css" as="style"  />
+  <link rel="preload" href="js/water-cut-advanced-calculator.js" as="script"  />
+  <link href="css/water-cut-advanced-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📅</span> Water Cut 阶梯版 <span>📅</span></h1>
+  <div class="subhead">10 天逐步控水计划 · 体重 / 目标减重</div>
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="weightInput">⚖️ 当前体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" value="80" step="0.1" min="30">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="cutInput">🎯 目标减重 (水重)</label>
+      <div class="input-wrapper">
+        <input type="number" id="cutInput" value="4" step="0.1" min="0">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+    <div class="result-area">
+      <table class="plan-table">
+        <thead>
+        <tr>
+          <th>天数</th>
+          <th>饮水量</th>
+          <th>钠摄入</th>
+          <th>碳水</th>
+        </tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note">
+    <i>逐日递减饮水量与钠摄入</i> &nbsp;|&nbsp; <i>仅供参考</i>
+  </div>
+</div>
+
+<script src="js/water-cut-advanced-calculator.js"></script>
+</body>
+</html>

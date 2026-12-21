@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Cut 计算器 · 基础版</title>
+  <link rel="preload" href="css/water-cut-basic-calculator.css" as="style"  />
+  <link rel="preload" href="js/water-cut-basic-calculator.js" as="script"  />
+  <link href="css/water-cut-basic-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>💧</span> Water Cut 基础版 <span>💧</span></h1>
+  <div class="subhead">赛前脱水估算 · 体重 / 目标减重</div>
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="weightInput">⚖️ 当前体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" value="80" step="0.1" min="30">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="cutInput">🎯 目标减重 (水重)</label>
+      <div class="input-wrapper">
+        <input type="number" id="cutInput" value="4" step="0.1" min="0">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 建议每日饮水量</span>
+        <span class="result-value" id="waterResult">— <small>L</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 赛前 24h 饮水上限</span>
+        <span class="result-value" id="limitResult">— <small>L</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔹 钠摄入建议</span>
+        <span class="result-value" id="sodiumResult">— <small>mg/天</small></span>
+      </div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+  <div class="conversion-note">
+    <i>每减 1kg 水重 ≈ 1L 体液</i> &nbsp;|&nbsp; <i>仅供参考，请结合教练指导</i>
+  </div>
+</div>
+
+<script src="js/water-cut-basic-calculator.js"></script>
+</body>
+</html>

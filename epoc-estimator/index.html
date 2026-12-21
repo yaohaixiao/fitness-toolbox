@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运动后过量氧耗（EPOC）估算器</title>
+  <link rel="preload" href="css/epoc-estimator.css" as="style"  />
+  <link rel="preload" href="js/epoc-estimator.js" as="script"  />
+  <link href="css/epoc-estimator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>💨</span> 运动后过量氧耗 (EPOC) <span>💨</span></h1>
+  <div class="subhead">按训练类型与时长估算运动后额外消耗</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label>🏋️ 训练类型</label>
+      <div class="tag-tabs" id="typeTabs">
+        <div class="tag-tab selected" data-epoc="0.07"><span>🏋️</span><span>力量</span></div>
+        <div class="tag-tab" data-epoc="0.12"><span>⚡</span><span>HIIT</span></div>
+        <div class="tag-tab" data-epoc="0.03"><span>🏃</span><span>有氧</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="durationInput">⏱️ 训练时长</label>
+      <div class="input-wrapper"><input type="number" id="durationInput" value="60" step="10" min="10"><span
+          class="unit-badge">分钟</span></div>
+    </div>
+
+    <div class="input-group">
+      <label for="kcalInput">🔥 训练本身消耗</label>
+      <div class="input-wrapper"><input type="number" id="kcalInput" value="400" step="10" min="0"><span
+          class="unit-badge">kcal</span></div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 EPOC 额外消耗</span>
+        <span class="result-value" id="epocResult">— <small>kcal</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 总消耗（含 EPOC）</span>
+        <span class="result-value" id="totalResult">— <small>kcal</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>项目</th>
+          <th>估算</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>EPOC 持续</td>
+          <td id="durationEpoc">—</td>
+        </tr>
+        <tr>
+          <td>EPOC 占比</td>
+          <td id="ratioResult">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>EPOC 为粗略估算，实际受训练强度、间歇、恢复状态影响</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">力量约 5–10%，HIIT 约 10–15%，有氧约 2–5%</span>
+  </div>
+</div>
+
+<script src="js/epoc-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宏量营养素分配计算器</title>
+  <link rel="preload" href="css/macronutrient-distribution-calculator.css" as="style"  />
+  <link rel="preload" href="js/macronutrient-distribution-calculator.js" as="script"  />
+  <link href="css/macronutrient-distribution-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🍽️</span> 宏量营养素分配 <span>🍽️</span></h1>
+  <div class="subhead">按 TDEE 与目标分配蛋白质 / 碳水 / 脂肪</div>
+
+  <div class="input-grid">
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- TDEE -->
+    <div class="input-group">
+      <label for="tdeeInput">🔥 每日总消耗 (TDEE)</label>
+      <div class="input-wrapper"><input type="number" id="tdeeInput" value="2500" step="10" min="800"><span
+          class="unit-badge">kcal</span></div>
+    </div>
+
+    <!-- 目标 -->
+    <div class="input-group">
+      <label>🎯 目标</label>
+      <div class="tag-tabs" id="goalTabs">
+        <div class="tag-tab selected" data-goal="cut"><span>📉</span><span>减脂</span></div>
+        <div class="tag-tab" data-goal="maintain"><span>⚖️</span><span>维持</span></div>
+        <div class="tag-tab" data-goal="bulk"><span>📈</span><span>增肌</span></div>
+      </div>
+    </div>
+
+    <!-- 蛋白质方式 -->
+    <div class="input-group">
+      <label>🥩 蛋白质设定</label>
+      <div class="tag-tabs" id="proteinTabs">
+        <div class="tag-tab selected" data-protein="2.0"><span>2.0 g/kg</span></div>
+        <div class="tag-tab" data-protein="2.2"><span>2.2 g/kg</span></div>
+        <div class="tag-tab" data-protein="2.5"><span>2.5 g/kg</span></div>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 每日热量目标</span>
+        <span class="result-value" id="targetKcal">— <small>kcal</small></span>
+      </div>
+
+      <div class="macro-bars">
+        <div class="macro-item">
+          <div class="macro-head"><span>🥩 蛋白质</span><span class="macro-kcal" id="proteinPct">—</span></div>
+          <div class="bar-track">
+            <div class="bar-fill bar-protein" id="proteinBar"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head"><span>🍚 碳水</span><span class="macro-kcal" id="carbsPct">—</span></div>
+          <div class="bar-track">
+            <div class="bar-fill bar-carbs" id="carbsBar"></div>
+          </div>
+        </div>
+        <div class="macro-item">
+          <div class="macro-head"><span>🥑 脂肪</span><span class="macro-kcal" id="fatPct">—</span></div>
+          <div class="bar-track">
+            <div class="bar-fill bar-fat" id="fatBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>营养素</th>
+          <th>克数</th>
+          <th>热量 (kcal)</th>
+          <th>占比</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><span class="macro-dot" style="background:#2d7fc1;"></span>蛋白质</td>
+          <td id="proteinGrams">—</td>
+          <td id="proteinKcal">—</td>
+          <td id="proteinRatio">—</td>
+        </tr>
+        <tr>
+          <td><span class="macro-dot" style="background:#c98a2b;"></span>碳水</td>
+          <td id="carbsGrams">—</td>
+          <td id="carbsKcal">—</td>
+          <td id="carbsRatio">—</td>
+        </tr>
+        <tr>
+          <td><span class="macro-dot" style="background:#c0563a;"></span>脂肪</td>
+          <td id="fatGrams">—</td>
+          <td id="fatKcal">—</td>
+          <td id="fatRatio">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>蛋白质 4 kcal/g · 碳水 4 kcal/g · 脂肪 9 kcal/g</i><br>
+    <span
+        style="font-size:.7rem;color:#7a94ad;">减脂 −20%，增肌 +10%；蛋白质按体重设定，脂肪取热量占比约 25%，剩余给碳水</span>
+  </div>
+</div>
+
+<script src="js/macronutrient-distribution-calculator.js"></script>
+</body>
+</html>

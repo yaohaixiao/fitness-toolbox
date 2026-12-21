@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>身高换算器 · cm ⇄ ft/in</title>
+  <link rel="preload" href="css/height-converter.css" as="style"  />
+  <link rel="preload" href="js/height-converter.js" as="script"  />
+  <link href="css/height-converter.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📏</span> 身高换算器 <span>📏</span></h1>
+  <div class="subhead">厘米 ⇄ 英尺 / 英寸</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="cmInput">📏 厘米 (cm)</label>
+      <div class="input-wrapper"><input type="number" id="cmInput" value="175" step="0.1" min="50" max="250"><span
+          class="unit-badge">cm</span></div>
+    </div>
+
+    <div class="row-inputs">
+      <div class="input-group">
+        <label for="ftInput">英尺 (ft)</label>
+        <div class="input-wrapper"><input type="number" id="ftInput" value="5" step="1" min="1" max="8"><span
+            class="unit-badge">ft</span></div>
+      </div>
+      <div class="input-group">
+        <label for="inInput">英寸 (in)</label>
+        <div class="input-wrapper"><input type="number" id="inInput" value="8.9" step="0.1" min="0" max="11.9"><span
+            class="unit-badge">in</span></div>
+      </div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 厘米 → 英尺/英寸</span>
+        <span class="result-value" id="ftInResult">— <small>ft/in</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔸 英尺/英寸 → 厘米</span>
+        <span class="result-value" id="cmResult">— <small>cm</small></span>
+      </div>
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>1 英寸 = 2.54 cm</i> &nbsp;|&nbsp; <i>1 英尺 = 12 英寸</i>
+  </div>
+</div>
+
+<script src="js/height-converter.js"></script>
+</body>
+</html>

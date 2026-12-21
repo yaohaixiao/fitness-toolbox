@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日饮水量计算器</title>
+  <link rel="preload" href="css/daily-water-intake-calculator.css" as="style"  />
+  <link rel="preload" href="js/daily-water-intake-calculator.js" as="script"  />
+  <link href="css/daily-water-intake-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>💧</span> 每日饮水量计算器 <span>💧</span></h1>
+  <div class="subhead">按体重、运动时长与气候估算</div>
+
+  <div class="input-grid">
+    <!-- 体重 -->
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper"><input type="number" id="weightInput" value="75" step="0.1" min="30"><span
+          class="unit-badge">kg</span></div>
+    </div>
+
+    <!-- 运动时长 -->
+    <div class="input-group">
+      <label for="exerciseInput">🏃 每日运动时长</label>
+      <div class="input-wrapper"><input type="number" id="exerciseInput" value="60" step="10" min="0" max="360"><span
+          class="unit-badge">分钟</span></div>
+    </div>
+
+    <!-- 气候 -->
+    <div class="input-group">
+      <label>🌤️ 气候</label>
+      <div class="tag-tabs" id="climateTabs">
+        <div class="tag-tab selected" data-climate="cool"><span>❄️</span><span>凉爽</span></div>
+        <div class="tag-tab" data-climate="temperate"><span>🌤️</span><span>温和</span></div>
+        <div class="tag-tab" data-climate="hot"><span>🔥</span><span>炎热</span></div>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 每日总饮水量</span>
+        <span class="result-value" id="totalWater">— <small>L</small></span>
+      </div>
+
+      <table class="detail-table">
+        <thead>
+        <tr>
+          <th>项目</th>
+          <th>饮水量</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>基础需求（体重 × 35 ml/kg）</td>
+          <td id="baseWater">—</td>
+        </tr>
+        <tr>
+          <td>运动补水（每小时 500–750 ml）</td>
+          <td id="exerciseWater">—</td>
+        </tr>
+        <tr>
+          <td>气候调整</td>
+          <td id="climateWater">—</td>
+        </tr>
+        <tr>
+          <td>建议总量</td>
+          <td id="suggestedTotal">—</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="result-row">
+        <span class="result-label">🔸 运动前 2 小时</span>
+        <span class="result-value" id="preWater">— <small>ml</small></span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">🔹 运动中每 15 分钟</span>
+        <span class="result-value" id="duringWater">— <small>ml</small></span>
+      </div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="conversion-note">
+    <i>基础 35 ml/kg · 运动每小时 500–750 ml</i><br>
+    <span style="font-size:.7rem;color:#7a94ad;">气候调整：凉爽 −10%，温和 0%，炎热 +15%；仅供参考</span>
+  </div>
+</div>
+
+<script src="js/daily-water-intake-calculator.js"></script>
+</body>
+</html>

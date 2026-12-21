@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI 计算器 · 身体质量指数</title>
+  <link rel="preload" href="css/bmi-calculator.css" as="style"  />
+  <link rel="preload" href="js/bmi-calculator.js" as="script"  />
+  <link href="css/bmi-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>📊</span> BMI 计算器 <span>📊</span></h1>
+  <div class="subhead">身体质量指数 · 体重 / 身高²</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label for="weightInput">⚖️ 体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="weightInput" placeholder="输入体重" value="70" step="0.1" min="10">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="heightInput">📏 身高</label>
+      <div class="input-wrapper">
+        <input type="number" id="heightInput" placeholder="输入身高" value="175" step="0.1" min="100">
+        <span class="unit-badge">cm</span>
+      </div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 你的 BMI</span>
+        <span class="result-value" id="bmiResult">— <small>kg/m²</small></span>
+      </div>
+
+      <div class="bmi-category" id="categoryDisplay">
+        体重状态：<span class="category-badge" id="categoryBadge">—</span>
+      </div>
+
+      <!-- 分类参考表 -->
+      <table class="bmi-table">
+        <thead>
+        <tr>
+          <th>分类</th>
+          <th>BMI 范围</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><span class="range-badge" style="background:#8ba6c1;">体重过轻</span></td>
+          <td>&lt; 18.5</td>
+        </tr>
+        <tr>
+          <td><span class="range-badge" style="background:#2d9e7c;">正常</span></td>
+          <td>18.5 ~ 24.9</td>
+        </tr>
+        <tr>
+          <td><span class="range-badge" style="background:#c98a2b;">超重</span></td>
+          <td>25.0 ~ 29.9</td>
+        </tr>
+        <tr>
+          <td><span class="range-badge" style="background:#c0563a;">肥胖 I</span></td>
+          <td>30.0 ~ 34.9</td>
+        </tr>
+        <tr>
+          <td><span class="range-badge" style="background:#9e3b3b;">肥胖 II</span></td>
+          <td>35.0 ~ 39.9</td>
+        </tr>
+        <tr>
+          <td><span class="range-badge" style="background:#7a2a2a;">肥胖 III</span></td>
+          <td>≥ 40.0</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-note">
+    <i>BMI = 体重(kg) / 身高(m)²</i> &nbsp;|&nbsp;
+    <i>中国标准: 正常 18.5~23.9</i>
+  </div>
+</div>
+
+<script src="js/bmi-calculator.js"></script>
+</body>
+</html>
