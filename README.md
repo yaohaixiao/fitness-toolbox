@@ -1,6 +1,8 @@
-# fitness-toolbox
+# Fitness Toolbox
 
 健身工具箱（Fitness Toolbox） — 一组纯前端、零依赖的健身小工具合集。
+
+![健身工具箱](./fitness-toolbox-screen-shot.png)
 
 ## 功能列表
 
