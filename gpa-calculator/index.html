@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA 系数计算器 · CPA / GPA Reshel（支持单项）</title>
+  <link rel="preload" href="css/gpa-calculator.css" as="style" />
+  <link rel="preload" href="js/gpa-calculator.js" as="script" />
+  <link href="css/gpa-calculator.css" type="text/css" rel="stylesheet" />
+</head>
+<body>
+<div class="calculator-card">
+  <h1><span>🏆</span> GPA 系数计算器 <span>🏆</span></h1>
+  <div class="subhead">CPA / GPA 体系 · Reshel 系数</div>
+
+  <div class="input-grid">
+    <div class="input-group">
+      <label>♂️ 性别</label>
+      <div class="tag-tabs" id="genderTabs">
+        <div class="tag-tab selected" data-gender="male"><span class="tab-icon">♂️</span><span>男性</span></div>
+        <div class="tag-tab" data-gender="female"><span class="tab-icon">♀️</span><span>女性</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="bodyWeightInput">⚖️ 体重</label>
+      <div class="input-wrapper">
+        <input type="number" id="bodyWeightInput" placeholder="输入体重" value="80" step="0.25" min="30" max="200">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>📋 成绩类型</label>
+      <div class="tag-tabs type-tabs" id="typeTabs">
+        <div class="tag-tab selected" data-type="total"><span>三项总成绩</span></div>
+        <div class="tag-tab" data-type="squat"><span>深蹲</span></div>
+        <div class="tag-tab" data-type="bench"><span>卧推</span></div>
+        <div class="tag-tab" data-type="deadlift"><span>硬拉</span></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="liftInput" id="liftLabel">🏋️ 三项总成绩 (深蹲 + 卧推 + 硬拉)</label>
+      <div class="input-wrapper">
+        <input type="number" id="liftInput" placeholder="输入成绩" value="500" step="0.5" min="0">
+        <span class="unit-badge">kg</span>
+      </div>
+    </div>
+
+    <div class="result-area">
+      <div class="result-row">
+        <span class="result-label">🔹 GPA 系数</span>
+        <span class="result-value" id="gpaResult">— <small>分</small></span>
+      </div>
+
+      <div class="result-row">
+        <span class="result-label">🔸 体重系数 (Reshel)</span>
+        <span class="result-value" id="coeffResult">— <small>系数</small></span>
+      </div>
+
+      <div class="single-note" id="singleNote" style="display:none;">
+        ⚠️ 单项分数与三项总分不在同一量级，仅适合同项目横向比较或追踪个人进步
+      </div>
+
+      <div class="action-row">
+        <button id="resetBtn">↻ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula-note">
+    <i class="formula-detail">GPA 系数 = 成绩 × 体重系数（Reshel 系数表查表）</i><br><br>
+    <span>系数按性别与最近 0.25 kg 档查表，超出表范围取端点系数；CPA 全场排名使用总成绩 GPA 系数</span>
+  </div>
+</div>
+
+<script src="js/gpa-calculator.js"></script>
+</body>
+</html>

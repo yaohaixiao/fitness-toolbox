@@ -234,6 +234,142 @@ h1 span {
   padding-top: 1rem
 }
 
+/* 等级评定 —— 类似 FFMI 的“肌肉量：优秀” */
+.gl-category {
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 0.2rem;
+  background: #e6f0fa;
+  color: #1e4a76;
+}
+
+.category-badge {
+  display: inline-block;
+  color: white;
+  padding: 0.2rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  margin-left: 0.6rem;
+  font-weight: 500;
+}
+
+.single-note {
+  font-size: 0.8rem;
+  color: #7a94ad;
+  text-align: center;
+  background: #eaf2fa;
+  padding: 0.5rem 1rem;
+  border-radius: 1.5rem;
+  border: 1px dashed #b8cde0;
+  margin-top: 0.2rem;
+}
+
+/* 折叠参考表 */
+.collapsible {
+  border-radius: 1.2rem;
+  border: 1px solid #cddbe9;
+  background: #ffffffd0;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  background: #e0ebf5;
+  color: #1a3b5d;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  user-select: none;
+  transition: 0.1s;
+}
+
+.collapsible-header:hover {
+  background: #d6e5f3;
+}
+
+.collapsible-header .arrow {
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+  color: #2d6fa3;
+}
+
+.collapsible.open .collapsible-header .arrow {
+  transform: rotate(180deg);
+}
+
+.collapsible-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease;
+}
+
+.collapsible.open .collapsible-body {
+  max-height: 500px;
+}
+
+.collapsible-body .dots-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+}
+
+.collapsible-body .dots-table th {
+  text-align: left;
+  padding: 0.6rem 1rem;
+  background: #f3f9fe;
+  color: #1a3b5d;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #d3e1ee;
+}
+
+.collapsible-body .dots-table td {
+  padding: 0.55rem 1rem;
+  border-top: 1px solid #d3e1ee;
+  color: #1f4b74;
+  font-size: 0.9rem;
+}
+
+.collapsible-body .dots-table tr:first-child td {
+  border-top: none;
+}
+
+.collapsible-body .dots-table td:last-child {
+  font-weight: 600;
+  color: #0a2942;
+  font-variant-numeric: tabular-nums;
+}
+
+.dots-badge {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+.formula-note {
+  padding-top: 1rem;
+  text-align: center;
+}
+
+.formula-note i {
+  padding-top:1rem;
+  font-size: 0.8rem;
+  color: #7a94ad;
+  line-height: 1.5;
+  text-align: center;
+}
+
 button {
   background: none;
   border: none;

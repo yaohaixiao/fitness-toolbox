@@ -394,6 +394,11 @@ h1 span {
   color: #1f4b74;
 }
 
+.formula-note span {
+  font-size: 0.7rem;
+  color: #7a94ad;
+}
+
 button {
   background: none;
   border: none;
